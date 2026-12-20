@@ -1,0 +1,26 @@
+name: Add a token or chain
+description: Request an official token deployment that is missing from the registry.
+title: "Add <SYMBOL> on <chain>"
+labels: [data]
+body:
+  - type: input
+    id: token
+    attributes:
+      label: Token and chain
+      placeholder: PYUSD on Solana
+    validations:
+      required: true
+  - type: input
+    id: address
+    attributes:
+      label: Contract address or asset id
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Issuer's own page that lists this address
+      description: Only addresses listed by the issuer itself are accepted. Explorer pages, aggregators and bridges are not sources.
+      placeholder: https://...
+    validations:
+      required: true

@@ -1,0 +1,73 @@
+{
+  "name": "canonical-tokens",
+  "version": "0.1.0",
+  "description": "Official contract addresses of USDC, USDT, EURC and other tokens on every chain, each with the issuer's source link. Library, CLI and MCP server so wallets and AI agents never use a fake or made-up token address.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens.json": "./tokens.json"
+  },
+  "bin": {
+    "canonical-tokens": "dist/bin.js",
+    "canonical-tokens-mcp": "dist/mcp.js"
+  },
+  "files": [
+    "dist",
+    "tokens.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/export-json.mjs",
+    "test": "vitest run",
+    "verify:sources": "node scripts/verify-sources.mjs",
+    "verify:onchain": "node scripts/verify-onchain.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "usdc",
+    "usdt",
+    "eurc",
+    "stablecoin",
+    "token-list",
+    "contract-address",
+    "crypto",
+    "ethereum",
+    "tron",
+    "solana",
+    "mcp",
+    "mcp-server",
+    "ai-agents",
+    "web3"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shresale/canonical-tokens.git"
+  },
+  "homepage": "https://github.com/Shresale/canonical-tokens#readme",
+  "bugs": {
+    "url": "https://github.com/Shresale/canonical-tokens/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@noble/hashes": "^2.5.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

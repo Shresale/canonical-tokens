@@ -1,0 +1,66 @@
+name: Release
+
+# Bump "version" in package.json and push to main. This workflow then builds,
+# tests, creates the GitHub release (and tag) with the package attached, and
+# publishes to npm through trusted publishing (OIDC). No npm token is stored.
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write # create the tag and GitHub release
+  id-token: write # npm trusted publishing
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+      - name: Read version
+        id: meta
+        run: |
+          echo "name=$(node -p "require('./package.json').name")" >> "$GITHUB_OUTPUT"
+          echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Pack
+        id: pack
+        run: echo "file=$(npm pack --silent | tail -1)" >> "$GITHUB_OUTPUT"
+
+      - name: GitHub release with the package attached
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ steps.meta.outputs.version }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${{ steps.pack.outputs.file }}" --clobber
+          else
+            gh release create "$TAG" "${{ steps.pack.outputs.file }}" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+          fi
+
+      - name: Publish to npm
+        env:
+          NAME: ${{ steps.meta.outputs.name }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          if ! npm view "$NAME" version >/dev/null 2>&1; then
+            echo "::warning::$NAME is not on npm yet. npm requires the owner to publish the first version by hand, then add this workflow (release.yml) as a Trusted Publisher."
+            exit 0
+          fi
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "$NAME@$VERSION is already on npm."
+            exit 0
+          fi
+          npm publish "./${{ steps.pack.outputs.file }}" --access public
