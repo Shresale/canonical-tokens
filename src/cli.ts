@@ -11,6 +11,7 @@ Usage:
                                                  is this address official?
   canonical-tokens tokens                        tokens and their sources
   canonical-tokens chains                        supported chains
+  canonical-tokens mcp                           start the MCP server (stdio)
 
 Chains accept ids, names, aliases (arb, bep20, trc20, op ...) and EVM chain ids.
 Add --json for machine-readable output.

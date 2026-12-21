@@ -1,6 +1,7 @@
 {
   "name": "canonical-tokens",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.Shresale/canonical-tokens",
   "description": "Official contract addresses of USDC, USDT, EURC and other tokens on every chain, each with the issuer's source link. Library, CLI and MCP server so wallets and AI agents never use a fake or made-up token address.",
   "type": "module",
   "main": "./dist/index.js",

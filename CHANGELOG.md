@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- `npx -y canonical-tokens mcp` starts the MCP server, so MCP clients and registries can run it without `--package`.
+- Listed in the official MCP Registry as `io.github.Shresale/canonical-tokens` (`server.json`, `mcpName` in package.json).
+
 ## 0.1.0
 
 First release.

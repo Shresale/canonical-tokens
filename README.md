@@ -106,7 +106,7 @@ Add `--json` for machine-readable output. `check` exits `0` (official), `2` (wro
 **Claude Code**
 
 ```bash
-claude mcp add canonical-tokens -- npx -y --package=canonical-tokens canonical-tokens-mcp
+claude mcp add canonical-tokens -- npx -y canonical-tokens mcp
 ```
 
 **Claude Desktop, Cursor and other clients**
@@ -116,7 +116,7 @@ claude mcp add canonical-tokens -- npx -y --package=canonical-tokens canonical-t
   "mcpServers": {
     "canonical-tokens": {
       "command": "npx",
-      "args": ["-y", "--package=canonical-tokens", "canonical-tokens-mcp"]
+      "args": ["-y", "canonical-tokens", "mcp"]
     }
   }
 }
